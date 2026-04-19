@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You 🍀</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #a8e6cf, #dcedc1);
+      text-align: center;
+      color: #2f4f4f;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 2s ease;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1s;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #4caf50;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .content {
+      padding: 40px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      margin: 10px;
+      border-radius: 20px;
+      transition: 0.4s;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    /* POPUP IMAGE */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .popup img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 20px;
+      animation: zoomIn 0.4s ease;
+    }
+
+    .popup.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* CAKE */
+    .cake {
+      position: relative;
+      margin: 60px auto;
+      width: 140px;
+      height: 170px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* layer */
+    .layer {
+      position: absolute;
+      width: 140px;
+      height: 35px;
+      border-radius: 15px;
+    }
+
+    .bottom {
+      background: #ffb6b9;
+      bottom: 0;
+    }
+
+    .middle {
+      background: #fae3d9;
+      bottom: 35px;
+    }
+
+    .top {
+      background: #bbded6;
+      bottom: 70px;
+    }
+
+    section {
+      transition: all 0.5s ease;
+    }
+
+    /* DRIP COKLAT */
+    .drip {
+      position: absolute;
+      top: 70px;
+      width: 140px;
+      height: 20px;
+      background: #6b3e26;
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* CANDLE */
+    .candle {
+      position: absolute;
+      width: 10px;
+      height: 30px;
+      background: white;
+      top: 20px;
+      left: 65px;
+      border-radius: 3px;
+    }
+
+    /* FLAME */
+    .flame {
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, yellow, orange, red);
+      border-radius: 50%;
+      position: absolute;
+      top: -12px;
+      left: -1px;
+      animation: flicker 0.2s infinite;
+      box-shadow: 0 0 10px orange;
+    }
+
+    /* STRAWBERRY */
+    .strawberry {
+      width: 12px;
+      height: 12px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+      top: 60px;
+    }
+
+    .s1 {
+      left: 30px;
+    }
+
+    .s2 {
+      right: 30px;
+    }
+
+    /* ANIMASI */
+    @keyframes flicker {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .cake::after {
+      content: "✨ ✨ ✨";
+      position: absolute;
+      top: 50px;
+      left: 20px;
+      font-size: 12px;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* ///////////////////////////////////////////////// */
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.5);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    #clover-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .clover {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .timeline p {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s forwards;
+    }
+
+    .timeline p:nth-child(1) {
+      animation-delay: 1s;
+    }
+
+    .timeline p:nth-child(2) {
+      animation-delay: 2s;
+    }
+
+    .timeline p:nth-child(3) {
+      animation-delay: 3s;
+    }
+
+    .timeline p:nth-child(4) {
+      animation-delay: 4s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .gallery img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="clover-container"></div>
+
+  <section class="hero">
+    <h1>I'm lucky to have you 🍀</h1>
+    <p>Selamat ulang tahun yaa 🎂</p>
+    <button onclick="showContent()">Buka 🎁</button>
+  </section>
+
+  <section id="content" class="hidden content">
+
+    <h2>Pap kecomelan anda 📸</h2>
+    <div class="gallery">
+      <img src="img/1.jpg">
+      <img src="img/2.jpg">
+      <img src="img/3.jpeg">
+      <img src="img/4.jpg">
+      <img src="img/5.jpg">
+      <img src="img/6.jpg">
+      <img src="img/7.jpg">
+      <img src="img/8.png">
+      <img src="img/9.jpg">
+    </div>
+
+    <h2>First Impression 🍀</h2>
+    <div class="timeline">
+      <p>Andai waktu itu dirimu ga chat duluan abang ga bakal notice sekalian save wa mu</p>
+      <p>andai waktu itu naura ga ngajuin diri buat ikut lomba mungkin kita ga seakrab sekaran</p>
+      <p>Sampai akhirnya kita sama sama ngevaluasi bareng, diskusi bareng, bercanda bareng 🍀</p>
+      <p>Dan sekarang... abang bersyukur bisa kenal, akrab sama naura</p>
+    </div>
+
+    <div class="gallery">
+      <img src="img/10.jpeg">
+      <img src="img/PAP.jpg">
+      <img src="img/11.png">
+    </div>
+
+    <div class="cake" id="cake">
+
+      <!-- Lilin -->
+      <div class="candle">
+        <div class="flame" id="flame"></div>
+      </div>
+
+      <!-- Strawberry -->
+      <div class="strawberry s1"></div>
+      <div class="strawberry s2"></div>
+
+      <!-- Layers -->
+      <div class="layer top"></div>
+      <div class="layer middle"></div>
+      <div class="layer bottom"></div>
+
+      <!-- drip coklat -->
+      <div class="drip"></div>
+
+    </div>
+
+    <h2>For U 🍀</h2>
+
+    <p class="fade" class="fade">
+      Untuk Naura yang lahir di hari ini 16 tahun yang lalu, terlalu biasa jika hanya sekedar ucapan "selamat".
+      Jadi ini hanyalah sedikit effort yang abang bisa buat untuk Naura.
+    </p>
+
+    <p class="fade">
+      Di usia yang sekarang, hidup Naura bukan lagi tentang bermain,
+      bukan juga tentang percintaan yang menjadi tujuan.
+    </p>
+
+    <p class="fade">
+      Abang harap di umur Naura yang sekarang,
+      Naura bisa lebih mencintai dirimu sendiri.
+      Abang mau Naura tau, bahwa hadirmu bukan hanya sukacita,
+      hadirmu adalah anugerah yang Allah kirim.
+    </p>
+
+    <p class="fade">
+      Tanpa Naura sadari, dengan kehadiran Naura banyak orang merasa bahagia.
+      Bahkan bintang di langit pun juga (bintangnya bisikin abang),
+      dan juga abang bahagia karenamu.
+    </p>
+
+    <p class="fade">
+      Jangan pernah merasa sendiri ya.
+      Jangan pernah merasa sepi di tengah bisingnya dunia.
+    </p>
+
+    <p class="fade">
+      Abang ada di sini untukmu.
+      Sebagai teman, sahabat, partner,
+      tempat pulang, pendengar,
+      penasehat, dan pendukung untukmu, bahkan lebih dari itu semua🍀
+    </p>
+
+    <div class="gallery">
+      <img src="img/13.jpeg">
+      <img src="img/12.png">
+      <img src="img/14.jpeg">
+    </div>
+
+    <audio id="music" loop>
+      <source src="img/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <br><br>
+
+    <button onclick="goToGallery()">Lihat Semua Foto Lucu 😆📸</button>
+
+  </section>
+  <section id="galleryPage" class="hidden content">
+
+    <h1>Pap Imyut😆🍀</h1>
+
+    <div class="gallery">
+      <img src="img/15.jpg">
+      <img src="img/16.png">
+      <img src="img/37.jpeg">
+      <img src="img/17.png">
+      <img src="img/18.png">
+      <img src="img/19.png">
+      <img src="img/20.png">
+      <img src="img/21.png">
+      <img src="img/22.png">
+      <img src="img/23.png">
+      <img src="img/24.png">
+      <img src="img/25.png">
+      <img src="img/26.png">
+      <img src="img/27.png">
+      <img src="img/28.png">
+      <img src="img/29.png">
+      <img src="img/30.png">
+      <img src="img/31.png">
+      <img src="img/32.png">
+      <img src="img/33.png">
+      <img src="img/34.png">
+      <img src="img/35.png">
+      <img src="img/36.png">
+      
+    </div>
+
+    <button onclick="backToMain()">Balik Lagi 🍀</button>
+
+  </section>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <img id="popup-img">
+  </div>
+
+  <script>
+    const faders = document.querySelectorAll(".fade");
+
+    window.addEventListener("scroll", () => {
+      faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+          el.classList.add("show");
+        }
+      });
+    });
+
+    let lastEffectTime = 0;
+
+    function showContent() {
+      document.getElementById("content").classList.remove("hidden");
+      document.querySelector(".hero").style.display = "none";
+      document.getElementById("music").play();
+    }
+
+    function createClover() {
+      const clover = document.createElement("div");
+      clover.classList.add("clover");
+      clover.innerHTML = "🍀";
+      clover.style.left = Math.random() * window.innerWidth + "px";
+      clover.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.getElementById("clover-container").appendChild(clover);
+      setTimeout(() => clover.remove(), 8000);
+    }
+    setInterval(createClover, 500);
+
+    // CLICK IMAGE POPUP
+    const images = document.querySelectorAll(".gallery img");
+    const popup = document.getElementById("popup");
+    const popupImg = document.getElementById("popup-img");
+
+    images.forEach(img => {
+      img.addEventListener("click", (e) => {
+        popup.classList.add("active");
+        popupImg.src = img.src;
+
+        // 💥 EFFECT PETASAN
+        for (let i = 0; i < 25; i++) {
+          const effect = document.createElement("div");
+
+          // random antara 🍀 dan 🤍
+          effect.innerHTML = Math.random() > 0.5 ? "🍀" : "🤍";
+
+          effect.style.position = "fixed";
+          effect.style.left = e.clientX + "px";
+          effect.style.top = e.clientY + "px";
+          effect.style.fontSize = "20px";
+          effect.style.pointerEvents = "none";
+          effect.style.transition = "1s ease-out";
+
+          document.body.appendChild(effect);
+
+          const x = (Math.random() - 0.5) * 250;
+          const y = (Math.random() - 0.5) * 250;
+
+          setTimeout(() => {
+            effect.style.transform = `translate(${x}px, ${y}px) scale(1.5)`;
+            effect.style.opacity = "0";
+          }, 10);
+
+          setTimeout(() => {
+            effect.remove();
+          }, 1000);
+        }
+      });
+    });
+
+    popup.addEventListener("click", () => {
+      popup.classList.remove("active");
+    });
+
+    function createEffect(x, y) {
+      for (let i = 0; i < 15; i++) {
+        const effect = document.createElement("div");
+
+        effect.innerHTML = Math.random() > 0.5 ? "🍀" : "🍫";
+
+        effect.style.position = "fixed";
+        effect.style.left = x + "px";
+        effect.style.top = y + "px";
+        effect.style.fontSize = "18px";
+        effect.style.pointerEvents = "none";
+        effect.style.transition = "1s ease-out";
+
+        document.body.appendChild(effect);
+
+        const moveX = (Math.random() - 0.5) * 200;
+        const moveY = (Math.random() - 0.5) * 200;
+
+        setTimeout(() => {
+          effect.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.3)`;
+          effect.style.opacity = "0";
+        }, 10);
+
+        setTimeout(() => {
+          effect.remove();
+        }, 1000);
+      }
+    }
+
+    document.addEventListener("touchstart", function (e) {
+      const now = Date.now();
+      if (now - lastEffectTime < 300) return; // delay 300ms
+      lastEffectTime = now;
+
+      const touch = e.touches[0];
+      createEffect(touch.clientX, touch.clientY);
+    });
+
+    document.addEventListener("click", function (e) {
+      const now = Date.now();
+      if (now - lastEffectTime < 300) return;
+      lastEffectTime = now;
+
+      createEffect(e.clientX, e.clientY);
+    });
+
+    const cake = document.getElementById("cake");
+    const flame = document.getElementById("flame");
+    const wish = document.getElementById("wish");
+
+    cake.addEventListener("click", (e) => {
+
+      // 🔥 matiin api
+      flame.classList.add("off");
+
+      // 💌 munculin tulisan
+      wish.classList.remove("hidden");
+      setTimeout(() => {
+        wish.classList.add("show");
+      }, 100);
+
+      // 💥 efek petasan dari posisi kue
+      const rect = cake.getBoundingClientRect();
+      createEffect(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2
+      );
+    });
+
+    function goToGallery() {
+      window.location.href = "galeri.html";
+    }
+    function goToGallery() {
+      document.getElementById("content").classList.add("hidden");
+      document.getElementById("galleryPage").classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToMain() {
+      document.getElementById("galleryPage").classList.add("hidden");
+      document.getElementById("content").classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+
+</body>
+
+</html>
